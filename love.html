@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Do You Love Me? 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #ffe6eb;
+      font-family: "Arial", sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      text-align: center;
+      overflow: hidden;
+      padding: 10px;
+    }
+    h1 {
+      color: #e75480;
+      font-size: 1.4em;
+      margin-bottom: 30px;
+    }
+    #yes {
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 8px;
+      background: #e75480;
+      color: #fff;
+      cursor: pointer;
+    }
+    #no {
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 8px;
+      background: #ccc;
+      color: #333;
+      cursor: pointer;
+      position: absolute; /* free floating */
+      top: 60%; 
+      left: 55%;
+      transition: 0.2s;
+    }
+    .message {
+      margin-top: 40px;
+      font-size: 1.2em;
+      color: #e75480;
+      padding: 0 10px;
+      word-wrap: break-word;
+    }
+    /* Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 22px;
+      animation: floatUp 4s linear infinite;
+    }
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">kung palangga moko uli kadi b pili kaw 💖</h1>
+
+  <!-- Yes button stays centered -->
+  <button id="yes" onclick="sayYes()">Yes 💕</button>
+  <!-- No button floats freely -->
+  <button id="no" onclick="runAway(this)" onmouseover="runAway(this)">No 😅</button>
+
+  <div class="message" id="message"></div>
+
+  <script>
+    let runCount = 0; // counter for no button escapes
+
+    function sayYes() {
+      document.getElementById("message").innerText = "iloveyouuuuuuuuuuusooomuchhhhhhh bebe ko ❤️💋";
+      createHearts();
+    }
+
+    function runAway(btn) {
+      runCount++;
+      if (runCount >= 10) {
+        btn.remove(); // No button disappears forever
+        return;
+      }
+      // random position, can go slightly off screen
+      const x = Math.floor(Math.random() * (window.innerWidth + 200) - 100);
+      const y = Math.floor(Math.random() * (window.innerHeight + 200) - 100);
+      btn.style.left = x + "px";
+      btn.style.top = y + "px";
+    }
+
+    function createHearts() {
+      for (let i = 0; i < 12; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+      }
+    }
+  </script>
+</body>
+</html>
